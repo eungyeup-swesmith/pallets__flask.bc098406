@@ -1512,7 +1512,7 @@ class Flask(App):
             except Exception as e:
                 error = e
                 response = self.handle_exception(e)
-            except:  # noqa: B001
+            except:
                 error = sys.exc_info()[1]
                 raise
             return response(environ, start_response)
@@ -1521,7 +1521,7 @@ class Flask(App):
                 environ["werkzeug.debug.preserve_context"](_cv_app.get())
                 environ["werkzeug.debug.preserve_context"](_cv_request.get())
 
-            if error is not None and self.should_ignore_error(error):
+            if error is not None and not self.should_ignore_error(error):
                 error = None
 
             ctx.pop(error)
