@@ -403,7 +403,7 @@ class Flask(App):
             auto_reload = self.config["TEMPLATES_AUTO_RELOAD"]
 
             if auto_reload is None:
-                auto_reload = self.debug
+                auto_reload = not self.debug
 
             options["auto_reload"] = auto_reload
 
@@ -412,9 +412,6 @@ class Flask(App):
             url_for=self.url_for,
             get_flashed_messages=get_flashed_messages,
             config=self.config,
-            # request, session and g are normally added with the
-            # context processor for efficiency reasons but for imported
-            # templates we also want the proxies in there.
             request=request,
             session=session,
             g=g,
