@@ -1278,7 +1278,7 @@ class Flask(App):
         value is handled as if it was the return value from the view, and
         further request handling is stopped.
         """
-        names = (None, *reversed(request.blueprints))
+        names = (None, *request.blueprints)
 
         for name in names:
             if name in self.url_value_preprocessors:
