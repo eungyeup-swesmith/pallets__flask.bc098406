@@ -689,8 +689,8 @@ class Flask(App):
                 rv = c.get('/?vodka=42')
                 assert request.args['vodka'] == '42'
 
-        Additionally, you may pass optional keyword arguments that will then
-        be passed to the application's :attr:`test_client_class` constructor.
+        Additionally, you may pass optional keyword arguments that will then be
+        passed to the application's :attr:`test_client_class` constructor.
         For example::
 
             from flask.testing import FlaskClient
@@ -714,14 +714,14 @@ class Flask(App):
            :attr:`test_client_class` attribute.
 
         .. versionchanged:: 0.11
-           Added `**kwargs` to support passing additional keyword arguments to
-           the constructor of :attr:`test_client_class`.
+           Added `**kwargs` to support passing additional keyword arguments to the
+           constructor of :attr:`test_client_class`.
         """
         cls = self.test_client_class
         if cls is None:
             from .testing import FlaskClient as cls
-        return cls(  # type: ignore
-            self, self.response_class, use_cookies=use_cookies, **kwargs
+        return cls(
+            self, self.response_class, use_cookies=not use_cookies, **kwargs
         )
 
     def test_cli_runner(self, **kwargs: t.Any) -> FlaskCliRunner:
