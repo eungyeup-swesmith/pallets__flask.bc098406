@@ -1044,8 +1044,8 @@ class Flask(App):
         :param _anchor: If given, append this as ``#anchor`` to the URL.
         :param _method: If given, generate the URL associated with this
             method for the endpoint.
-        :param _scheme: If given, the URL will have this scheme if it
-            is external.
+        :param _scheme: If given, the URL will have this scheme if
+            it is external.
         :param _external: If given, prefer the URL to be internal
             (False) or require it to be external (True). External URLs
             include the scheme and domain. When not in an active
@@ -1063,24 +1063,17 @@ class Flask(App):
             url_adapter = req_ctx.url_adapter
             blueprint_name = req_ctx.request.blueprint
 
-            # If the endpoint starts with "." and the request matches a
-            # blueprint, the endpoint is relative to the blueprint.
             if endpoint[:1] == ".":
                 if blueprint_name is not None:
                     endpoint = f"{blueprint_name}{endpoint}"
                 else:
                     endpoint = endpoint[1:]
 
-            # When in a request, generate a URL without scheme and
-            # domain by default, unless a scheme is given.
             if _external is None:
-                _external = _scheme is not None
+                _external = _scheme is None
         else:
             app_ctx = _cv_app.get(None)
 
-            # If called by helpers.url_for, an app context is active,
-            # use its url_adapter. Otherwise, app.url_for was called
-            # directly, build an adapter.
             if app_ctx is not None:
                 url_adapter = app_ctx.url_adapter
             else:
@@ -1094,20 +1087,16 @@ class Flask(App):
                     " needed."
                 )
 
-            # When outside a request, generate a URL with scheme and
-            # domain by default.
             if _external is None:
                 _external = True
 
-        # It is an error to set _scheme when _external=False, in order
-        # to avoid accidental insecure URLs.
         if _scheme is not None and not _external:
             raise ValueError("When specifying '_scheme', '_external' must be True.")
 
         self.inject_url_defaults(endpoint, values)
 
         try:
-            rv = url_adapter.build(  # type: ignore[union-attr]
+            rv = url_adapter.build(
                 endpoint,
                 values,
                 method=_method,
