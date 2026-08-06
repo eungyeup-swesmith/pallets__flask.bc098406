@@ -481,8 +481,8 @@ class Flask(App):
         In debug mode, intercept a routing redirect and replace it with
         an error if the body will be discarded.
 
-        With modern Werkzeug this shouldn't occur, since it now uses a
-        308 status which tells the browser to resend the method and
+        With modern Werkzeug this shouldn't occur, since it now uses
+        a 308 status which tells the browser to resend the method and
         body.
 
         .. versionchanged:: 2.1
@@ -494,7 +494,7 @@ class Flask(App):
         if (
             not self.debug
             or not isinstance(request.routing_exception, RequestRedirect)
-            or request.routing_exception.code in {307, 308}
+            or request.routing_exception.code in {307}
             or request.method in {"GET", "HEAD", "OPTIONS"}
         ):
             raise request.routing_exception  # type: ignore[misc]
