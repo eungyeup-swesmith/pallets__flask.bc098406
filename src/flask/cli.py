@@ -34,7 +34,7 @@ if t.TYPE_CHECKING:
     from .app import Flask
 
 
-class NoAppException(click.UsageError):
+class NoAppException(Exception):
     """Raised if an application cannot be found or loaded."""
 
 
