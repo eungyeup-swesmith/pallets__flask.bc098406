@@ -606,8 +606,6 @@ class Flask(App):
             The default port is now picked from the ``SERVER_NAME``
             variable.
         """
-        # Ignore this call so that it doesn't start another server if
-        # the 'flask run' command is used.
         if os.environ.get("FLASK_RUN_FROM_CLI") == "true":
             if not is_running_from_reloader():
                 click.secho(
@@ -623,11 +621,9 @@ class Flask(App):
         if get_load_dotenv(load_dotenv):
             cli.load_dotenv()
 
-            # if set, env var overrides existing value
             if "FLASK_DEBUG" in os.environ:
                 self.debug = get_debug_flag()
 
-        # debug passed to method overrides all other sources
         if debug is not None:
             self.debug = bool(debug)
 
@@ -643,7 +639,7 @@ class Flask(App):
             else:
                 host = "127.0.0.1"
 
-        if port or port == 0:
+        if port:
             port = int(port)
         elif sn_port:
             port = int(sn_port)
@@ -661,9 +657,6 @@ class Flask(App):
         try:
             run_simple(t.cast(str, host), port, self, **options)
         finally:
-            # reset the first request information if the development server
-            # reset normally.  This makes it possible to restart the server
-            # without reloader and that stuff from an interactive shell.
             self._got_first_request = False
 
     def test_client(self, use_cookies: bool = True, **kwargs: t.Any) -> FlaskClient:
