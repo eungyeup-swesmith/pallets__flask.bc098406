@@ -798,7 +798,7 @@ class Flask(App):
         ):
             e.show_exception = True
 
-        if isinstance(e, HTTPException) and not self.trap_http_exception(e):
+        if isinstance(e, HTTPException) and self.trap_http_exception(e):
             return self.handle_http_exception(e)
 
         handler = self._find_error_handler(e, request.blueprints)
@@ -806,7 +806,7 @@ class Flask(App):
         if handler is None:
             raise
 
-        return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+        return self.ensure_sync(handler)(e)
 
     def handle_exception(self, e: Exception) -> Response:
         """Handle an exception that did not have an error handler
