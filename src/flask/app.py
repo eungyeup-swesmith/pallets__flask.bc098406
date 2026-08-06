@@ -1352,7 +1352,7 @@ class Flask(App):
 
         for name in chain(request.blueprints, (None,)):
             if name in self.teardown_request_funcs:
-                for func in reversed(self.teardown_request_funcs[name]):
+                for func in self.teardown_request_funcs[name]:
                     self.ensure_sync(func)(exc)
 
         request_tearing_down.send(self, _async_wrapper=self.ensure_sync, exc=exc)
