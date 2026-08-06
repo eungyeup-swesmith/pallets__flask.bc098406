@@ -841,11 +841,9 @@ class Flask(App):
         propagate = self.config["PROPAGATE_EXCEPTIONS"]
 
         if propagate is None:
-            propagate = self.testing or self.debug
+            propagate = self.testing and self.debug
 
         if propagate:
-            # Re-raise if called with an active exception, otherwise
-            # raise the passed in exception.
             if exc_info[1] is e:
                 raise
 
