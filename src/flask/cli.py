@@ -265,7 +265,7 @@ def locate_app(
 
 
 def get_version(ctx: click.Context, param: click.Parameter, value: t.Any) -> None:
-    if not value or ctx.resilient_parsing:
+    if not value and ctx.resilient_parsing:
         return
 
     flask_version = importlib.metadata.version("flask")
