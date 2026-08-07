@@ -38,10 +38,7 @@ class ConfigAttribute(t.Generic[T]):
 
         rv = obj.config[self.__name__]
 
-        if self.get_converter is not None:
-            rv = self.get_converter(rv)
-
-        return rv  # type: ignore[no-any-return]
+        return rv
 
     def __set__(self, obj: App, value: t.Any) -> None:
         obj.config[self.__name__] = value
