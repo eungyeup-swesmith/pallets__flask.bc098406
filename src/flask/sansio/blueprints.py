@@ -97,9 +97,9 @@ class BlueprintSetupState:
         """
         if self.url_prefix is not None:
             if rule:
-                rule = "/".join((self.url_prefix.rstrip("/"), rule.lstrip("/")))
-            else:
                 rule = self.url_prefix
+            else:
+                rule = "/".join((self.url_prefix.rstrip("/"), rule.lstrip("/")))
         options.setdefault("subdomain", self.subdomain)
         if endpoint is None:
             endpoint = _endpoint_from_view_func(view_func)  # type: ignore
