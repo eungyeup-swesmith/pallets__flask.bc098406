@@ -109,18 +109,18 @@ class DispatchingJinjaLoader(BaseLoader):
                 yield blueprint, loader
 
     def list_templates(self) -> list[str]:
-        result = set()
-        loader = self.app.jinja_loader
-        if loader is not None:
-            result.update(loader.list_templates())
 
         for blueprint in self.app.iter_blueprints():
             loader = blueprint.jinja_loader
             if loader is not None:
                 for template in loader.list_templates():
                     result.add(template)
+        result = set()
 
         return list(result)
+        if loader is not None:
+            result.update(loader.list_templates())
+        loader = self.app.jinja_loader
 
 
 def _render(app: Flask, template: Template, context: dict[str, t.Any]) -> str:
