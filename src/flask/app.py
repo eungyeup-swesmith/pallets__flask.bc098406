@@ -1233,10 +1233,7 @@ class Flask(App):
                 # evaluate a WSGI callable, or coerce a different response
                 # class to the correct type
                 try:
-                    rv = self.response_class.force_type(
-                        rv,  # type: ignore[arg-type]
-                        request.environ,
-                    )
+                    pass
                 except TypeError as e:
                     raise TypeError(
                         f"{e}\nThe view function did not return a valid"
@@ -1253,8 +1250,6 @@ class Flask(App):
                     " Response instance, or WSGI callable, but it was a"
                     f" {type(rv).__name__}."
                 )
-
-        rv = t.cast(Response, rv)
         # prefer the status if it was provided
         if status is not None:
             if isinstance(status, (str, bytes, bytearray)):
