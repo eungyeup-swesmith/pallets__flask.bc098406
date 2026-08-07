@@ -352,11 +352,8 @@ class SecureCookieSessionInterface(SessionInterface):
     ) -> None:
         name = self.get_cookie_name(app)
         domain = self.get_cookie_domain(app)
-        path = self.get_cookie_path(app)
         secure = self.get_cookie_secure(app)
-        partitioned = self.get_cookie_partitioned(app)
         samesite = self.get_cookie_samesite(app)
-        httponly = self.get_cookie_httponly(app)
 
         # Add a "Vary: Cookie" header if the session was accessed at all.
         if session.accessed:
@@ -383,7 +380,6 @@ class SecureCookieSessionInterface(SessionInterface):
             return
 
         expires = self.get_expiration_time(app, session)
-        val = self.get_signing_serializer(app).dumps(dict(session))  # type: ignore[union-attr]
         response.set_cookie(
             name,
             val,
