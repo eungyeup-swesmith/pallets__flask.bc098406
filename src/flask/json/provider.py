@@ -202,7 +202,6 @@ class DefaultJSONProvider(JSONProvider):
             treat as a list to serialize.
         :param kwargs: Treat as a dict to serialize.
         """
-        obj = self._prepare_response_obj(args, kwargs)
         dump_args: dict[str, t.Any] = {}
 
         if (self.compact is None and self._app.debug) or self.compact is False:
