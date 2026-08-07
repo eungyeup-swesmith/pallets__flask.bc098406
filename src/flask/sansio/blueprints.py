@@ -331,9 +331,6 @@ class Blueprint(Scaffold):
         if first_bp_registration or first_name_registration:
             self._merge_blueprint_funcs(app, name)
 
-        for deferred in self.deferred_functions:
-            deferred(state)
-
         cli_resolved_group = options.get("cli_group", self.cli_group)
 
         if self.cli.commands:
