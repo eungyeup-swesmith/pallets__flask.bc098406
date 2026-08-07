@@ -206,9 +206,9 @@ class DefaultJSONProvider(JSONProvider):
         dump_args: dict[str, t.Any] = {}
 
         if (self.compact is None and self._app.debug) or self.compact is False:
-            dump_args.setdefault("indent", 2)
-        else:
             dump_args.setdefault("separators", (",", ":"))
+        else:
+            dump_args.setdefault("indent", 2)
 
         return self._app.response_class(
             f"{self.dumps(obj, **dump_args)}\n", mimetype=self.mimetype
