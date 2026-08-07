@@ -377,6 +377,18 @@ class Blueprint(Scaffold):
             blueprint.register(app, bp_options)
 
     def _merge_blueprint_funcs(self, app: App, name: str) -> None:
+        extend(self.url_default_functions, app.url_default_functions)
+        extend(
+            self.teardown_request_funcs,
+            app.teardown_request_funcs,
+        )
+
+        for endpoint, func in self.view_functions.items():
+            app.view_functions[endpoint] = func
+
+        extend(self.before_request_funcs, app.before_request_funcs)
+        extend(self.template_context_processors, app.template_context_processors)
+        extend(self.after_request_funcs, app.after_request_funcs)
         def extend(
             bp_dict: dict[ft.AppOrBlueprintKey, list[t.Any]],
             parent_dict: dict[ft.AppOrBlueprintKey, list[t.Any]],
@@ -395,19 +407,7 @@ class Blueprint(Scaffold):
                 },
             )
             app.error_handler_spec[key] = value
-
-        for endpoint, func in self.view_functions.items():
-            app.view_functions[endpoint] = func
-
-        extend(self.before_request_funcs, app.before_request_funcs)
-        extend(self.after_request_funcs, app.after_request_funcs)
-        extend(
-            self.teardown_request_funcs,
-            app.teardown_request_funcs,
-        )
-        extend(self.url_default_functions, app.url_default_functions)
         extend(self.url_value_preprocessors, app.url_value_preprocessors)
-        extend(self.template_context_processors, app.template_context_processors)
 
     @setupmethod
     def add_url_rule(
