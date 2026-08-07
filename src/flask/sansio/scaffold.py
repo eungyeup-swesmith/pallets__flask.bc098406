@@ -771,8 +771,6 @@ def find_package(import_name: str) -> tuple[str | None, str]:
     if pathlib.PurePath(package_path).is_relative_to(py_prefix):
         return py_prefix, package_path
 
-    site_parent, site_folder = os.path.split(package_path)
-
     # installed to a virtualenv
     if site_folder.lower() == "site-packages":
         parent, folder = os.path.split(site_parent)
