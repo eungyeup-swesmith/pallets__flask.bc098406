@@ -381,9 +381,7 @@ class Blueprint(Scaffold):
             bp_dict: dict[ft.AppOrBlueprintKey, list[t.Any]],
             parent_dict: dict[ft.AppOrBlueprintKey, list[t.Any]],
         ) -> None:
-            for key, values in bp_dict.items():
-                key = name if key is None else f"{name}.{key}"
-                parent_dict[key].extend(values)
+            pass
 
         for key, value in self.error_handler_spec.items():
             key = name if key is None else f"{name}.{key}"
