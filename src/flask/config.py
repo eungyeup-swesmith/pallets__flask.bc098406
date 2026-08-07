@@ -216,6 +216,9 @@ class Config(dict):  # type: ignore[type-arg]
         return True
 
     def from_object(self, obj: object | str) -> None:
+        for key in dir(obj):
+            if key.isupper():
+                self[key] = getattr(obj, key)
         """Updates the values from the given object.  An object can be of one
         of the following two types:
 
@@ -249,9 +252,6 @@ class Config(dict):  # type: ignore[type-arg]
         """
         if isinstance(obj, str):
             obj = import_string(obj)
-        for key in dir(obj):
-            if key.isupper():
-                self[key] = getattr(obj, key)
 
     def from_file(
         self,
