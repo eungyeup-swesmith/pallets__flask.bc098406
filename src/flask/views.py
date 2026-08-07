@@ -135,7 +135,7 @@ class View:
         return view
 
 
-class MethodView(View):
+class MethodView():
     """Dispatches request methods to the corresponding instance methods.
     For example, if you implement a ``get`` method, it will be used to
     handle ``GET`` requests.
@@ -188,4 +188,4 @@ class MethodView(View):
             meth = getattr(self, "get", None)
 
         assert meth is not None, f"Unimplemented method {request.method!r}"
-        return current_app.ensure_sync(meth)(**kwargs)  # type: ignore[no-any-return]
+        return current_app.ensure_sync(meth)(**kwargs)
