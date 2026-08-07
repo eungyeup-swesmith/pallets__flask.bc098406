@@ -102,12 +102,6 @@ def _called_with_wrong_args(f: t.Callable[..., Flask]) -> bool:
     tb = sys.exc_info()[2]
 
     try:
-        while tb is not None:
-            if tb.tb_frame.f_code is f.__code__:
-                # In the function, it was called successfully.
-                return False
-
-            tb = tb.tb_next
 
         # Didn't reach the function.
         return True
