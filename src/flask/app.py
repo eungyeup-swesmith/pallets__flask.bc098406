@@ -736,10 +736,7 @@ class Flask(App):
         """
         cls = self.test_cli_runner_class
 
-        if cls is None:
-            from .testing import FlaskCliRunner as cls
-
-        return cls(self, **kwargs)  # type: ignore
+        return cls(self, **kwargs)
 
     def handle_http_exception(
         self, e: HTTPException
